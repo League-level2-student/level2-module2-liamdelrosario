@@ -2,15 +2,17 @@ package _09_LeagueInvader;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.event.ActionListener;
 import java.awt.Font;
 import javax.swing.JPanel;
+import javax.swing.Timer;
 
-public class GamePanel extends JPanel{
+public class GamePanel extends JPanel implements ActionListener{
 //	JPanel panel= new JPanel();
     final int MENU = 0;
     final int GAME = 1;
     final int END = 2;
-    
+    Timer frameDraw = new Timer(END, null);
     int currentState = MENU;
     Font titleFont = new Font("Arial", Font.PLAIN, 48);
     Font enterFont = new Font("Arial", Font.PLAIN, 20);

@@ -13,12 +13,15 @@ public class leaguelnvader {
 
         this.frame = new JFrame("League Invaders");
         this.gamePanel = new GamePanel();
+        		frame.addKeyListener(gamePanel);
 	}
 	public void setup() {
 		frame.add(gamePanel);
 		frame.setSize(WIDTH, HEIGHT);
 		frame.setVisible(true);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+
 	}
 	public static void main(String[] args) {
 		new leaguelnvader().setup();

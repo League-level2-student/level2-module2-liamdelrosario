@@ -15,7 +15,6 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     final int MENU = 0;
     final int GAME = 1;
     final int END = 2;
-    Timer frameDraw;
     int currentState = MENU;
     Font titleFont = new Font("Arial", Font.PLAIN, 48);
     Font enterFont = new Font("Arial", Font.PLAIN, 20);
@@ -26,10 +25,14 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     void updateMenuState() {  }
     void updateGameState() {  }
     void updateEndState()  {  }
-    
+        	Timer frameDraw = new Timer(1000/60,this);
+    	
+    	void startGame() {
+    		frameDraw.start();
+    	}
     void drawMenuState(Graphics g) {    
-    	frameDraw = new Timer(1000/60,this);
-    	frameDraw.start();
+		g.setColor(Color.blue);
+		g.fillRect(0, 0, leaguelnvader.WIDTH, leaguelnvader.HEIGHT);
     	g.setFont(titleFont);
     	g.setColor(Color.YELLOW);
     	g.drawString("LEAGUE INVADERS", 15, 70);
@@ -37,7 +40,10 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     	g.drawString("Press ENTER to start", 150, 335);
     	g.drawString("Press SPACE for instructions", 120, 450);
     }
-    void drawGameState(Graphics g) { }
+    void drawGameState(Graphics g) {
+    	g.setColor(Color.gray);
+    	g.fillRect(0,0, leaguelnvader.WIDTH, leaguelnvader.HEIGHT);
+    }
     void drawEndState(Graphics g)  { 
     	g.setFont(gaverFont);
     	g.setColor(Color.RED);
@@ -46,16 +52,16 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     
 	@Override
 	public void paintComponent(Graphics g){
+		System.out.println("hello i'm painting stuff.");
 		if(currentState == MENU){
 		    drawMenuState(g);
 		}else if(currentState == GAME){
+			System.out.println("running");
 		    drawGameState(g);
 		}else if(currentState == END){
 		    drawEndState(g);
 		}
-		g.setColor(Color.blue);
-		g.fillRect(0, 0, leaguelnvader.WIDTH, leaguelnvader.HEIGHT);
-		drawMenuState(g);
+
 	}
 	@Override
 	public void actionPerformed(ActionEvent e) {
@@ -67,6 +73,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
 		}else if(currentState == END){
 		    updateEndState();
 		}
+		repaint();
 	}
 	@Override
 	public void keyTyped(KeyEvent e) {
@@ -77,6 +84,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
 	public void keyPressed(KeyEvent e) {
 		// TODO Auto-generated method stub
 		if (e.getKeyCode()==KeyEvent.VK_ENTER) {
+			System.out.println(currentState);
 		    if (currentState == END) {
 		        currentState = MENU;
 		        System.out.println("Why are y");

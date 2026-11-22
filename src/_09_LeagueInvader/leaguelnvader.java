@@ -14,6 +14,7 @@ public class leaguelnvader {
         this.frame = new JFrame("League Invaders");
         this.gamePanel = new GamePanel();
         		frame.addKeyListener(gamePanel);
+        	gamePanel.startGame();
 	}
 	public void setup() {
 		frame.add(gamePanel);

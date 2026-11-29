@@ -10,7 +10,7 @@ import java.awt.Font;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-public class GamePanel extends JPanel implements ActionListener, KeyListener{
+public class GamePanel extends JPanel  implements ActionListener, KeyListener{
 //	JPanel panel= new JPanel();
     final int MENU = 0;
     final int GAME = 1;
@@ -19,7 +19,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     Font titleFont = new Font("Arial", Font.PLAIN, 48);
     Font enterFont = new Font("Arial", Font.PLAIN, 20);
     Font gaverFont = new Font("Arial", Font.PLAIN, 50);
-
+    GameObject rocketship = new Rocketship(250,750,50,50);
 
 
     void updateMenuState() {  }
@@ -43,6 +43,8 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     void drawGameState(Graphics g) {
     	g.setColor(Color.gray);
     	g.fillRect(0,0, leaguelnvader.WIDTH, leaguelnvader.HEIGHT);
+    	rocketship.draw(g);
+    	System.out.println("i'm here");
     }
     void drawEndState(Graphics g)  { 
     	g.setFont(gaverFont);
@@ -52,7 +54,6 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     
 	@Override
 	public void paintComponent(Graphics g){
-		System.out.println("hello i'm painting stuff.");
 		if(currentState == MENU){
 		    drawMenuState(g);
 		}else if(currentState == GAME){

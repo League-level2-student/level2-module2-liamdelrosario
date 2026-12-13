@@ -19,7 +19,8 @@ public class GamePanel extends JPanel  implements ActionListener, KeyListener{
     Font titleFont = new Font("Arial", Font.PLAIN, 48);
     Font enterFont = new Font("Arial", Font.PLAIN, 20);
     Font gaverFont = new Font("Arial", Font.PLAIN, 50);
-    GameObject rocketship = new Rocketship(250,750,50,50);
+    GameObject rocketship = new Rocketship(250,700,50,50);
+
 
 
     void updateMenuState() {  }
@@ -45,6 +46,7 @@ public class GamePanel extends JPanel  implements ActionListener, KeyListener{
     	g.fillRect(0,0, leaguelnvader.WIDTH, leaguelnvader.HEIGHT);
     	rocketship.draw(g);
     	System.out.println("i'm here");
+
     }
     void drawEndState(Graphics g)  { 
     	g.setFont(gaverFont);
@@ -82,7 +84,7 @@ public class GamePanel extends JPanel  implements ActionListener, KeyListener{
 		
 	}
 	@Override
-	public void keyPressed(KeyEvent e) {
+	public void keyPressed(KeyEvent e ) {
 		// TODO Auto-generated method stub
 		if (e.getKeyCode()==KeyEvent.VK_ENTER) {
 			System.out.println(currentState);
@@ -95,12 +97,14 @@ public class GamePanel extends JPanel  implements ActionListener, KeyListener{
 		}
 		if (e.getKeyCode()==KeyEvent.VK_UP) {
 		    System.out.println("UP");
+		    rocketship.e.up();
 		}
 		if (e.getKeyCode()==KeyEvent.VK_DOWN) {
 		    System.out.println("DOWN");
 		}
 		if (e.getKeyCode()==KeyEvent.VK_RIGHT) {
 		    System.out.println("RIGHT");
+		    
 		}
 		if (e.getKeyCode()==KeyEvent.VK_LEFT) {
 		    System.out.println("LEFT");

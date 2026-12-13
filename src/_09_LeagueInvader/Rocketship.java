@@ -4,12 +4,12 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class Rocketship extends GameObject  { 
-	
 	public Rocketship(int x, int y, int width, int height) {
 		super(x, y, width, height);
 		// TODO Auto-generated constructor stub
 		Speed=10;
 	}
+	
 	void drawRocket(Graphics g) {
 		g.setColor(Color.BLUE);
 	    g.fillRect(x, y, width, height);
@@ -19,16 +19,18 @@ public class Rocketship extends GameObject  {
 	void draw(Graphics g) {
 		drawRocket(g);
 	}
-	void up() {
+	
+	public void up() {
+	    x+=Speed;
+	    System.out.println("Why cant i pull");
+	}
+	public void down() {
 	    x+=Speed;
 	}
-	void down() {
-	    x+=Speed;
-	}
-	void left() {
+	public void left() {
 	    x+=Speed;
 	} 
-	void right() {
+	public void right() {
 	    x+=Speed;
 	}
 
